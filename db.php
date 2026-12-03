@@ -17,7 +17,10 @@ try{
     $pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
 }
 catch(PDOException $e){
-    die("Database connection failed: " . $e->getMessage());
+    // Rekod butiran teknikal dalam log pelayan sahaja, bukan kepada pengguna
+    error_log("Database connection failed: " . $e->getMessage());
+    http_response_code(503);
+    die("Sistem tidak dapat disambung ke pangkalan data buat masa ini. Sila cuba sebentar lagi atau hubungi Pentadbir IT.");
 }
 
 ?>

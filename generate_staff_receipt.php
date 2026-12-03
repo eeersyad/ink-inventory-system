@@ -8,6 +8,9 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'staff') {
 }
 
 $batch_id = $_GET['batch_id'] ?? null;
+// ID permohonan lama (nombor) - elak perbandingan 'REQ-038' dengan lajur integer `id` (MySQL 8 strict mode)
+$request_id = ctype_digit((string) $batch_id) ? (int) $batch_id : 0;
+
 if (!$batch_id) {
     die("Invalid Order ID.");
 }
@@ -32,7 +35,7 @@ $reqStmt = $pdo->prepare("
     JOIN ink_models m ON c.model_id = m.model_id
     WHERE (r.batch_id = ? OR r.id = ?) AND r.user_id = ?
 ");
-$reqStmt->execute([$batch_id, $batch_id, $user_id]);
+$reqStmt->execute([$batch_id, $request_id, $user_id]);
 $items = $reqStmt->fetchAll(PDO::FETCH_ASSOC);
 
 if (empty($items)) {
