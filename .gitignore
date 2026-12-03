@@ -1,5 +1,5 @@
 # Konfigurasi dengan kata laluan sebenar (WAMP / InfinityFree) - JANGAN commit
-config.php
+/config.php
 
 # Gambar dakwat yang dimuat naik (disimpan dalam volume Coolify, bukan Git)
 uploads/*

@@ -1,7 +1,7 @@
 .git
 .gitignore
 .dockerignore
-config.php
+/config.php
 uploads/*
 *.sql
 *.zip
