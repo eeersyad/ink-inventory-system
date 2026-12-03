@@ -1,0 +1,13 @@
+# Konfigurasi dengan kata laluan sebenar (WAMP / InfinityFree) - JANGAN commit
+config.php
+
+# Gambar dakwat yang dimuat naik (disimpan dalam volume Coolify, bukan Git)
+uploads/*
+!uploads/.gitkeep
+
+# Fail sementara / sandaran
+*.sql
+*.zip
+*.bak
+.DS_Store
+Thumbs.db
