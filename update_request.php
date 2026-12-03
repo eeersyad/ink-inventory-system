@@ -20,6 +20,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_SESSION['role']) && $_SESSI
         exit();
     }
 
+    // ID permohonan lama (nombor) - MySQL 8 strict mode menolak perbandingan
+    // 'REQ-038' dengan lajur integer `id`, jadi guna 0 jika bukan nombor.
+    $request_id = ctype_digit((string) $batch_id) ? (int) $batch_id : 0;
+
     try {
 
         $lowStockItems = [];
@@ -37,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_SESSION['role']) && $_SESSI
             JOIN ink_models m ON c.model_id = m.model_id
             WHERE (r.batch_id = ? OR r.id = ?) AND r.status = 'pending'
         ");
-        $reqStmt->execute([$batch_id, $batch_id]);
+        $reqStmt->execute([$batch_id, $request_id]);
         $items = $reqStmt->fetchAll(PDO::FETCH_ASSOC);
 
         if (empty($items)) {
@@ -90,11 +94,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_SESSION['role']) && $_SESSI
             
             // Mark ALL staff requests in this batch as accepted
             $updateReq = $pdo->prepare("UPDATE requests SET status = 'accepted' WHERE batch_id = ? OR id = ?");
-            $updateReq->execute([$batch_id, $batch_id]);
+            $updateReq->execute([$batch_id, $request_id]);
 
         } elseif ($action === 'reject') {
             $stmt = $pdo->prepare("UPDATE requests SET status = 'rejected' WHERE batch_id = ? OR id = ?");
-            $stmt->execute([$batch_id, $batch_id]);
+            $stmt->execute([$batch_id, $request_id]);
         }
 
         // Commit transaction to database
