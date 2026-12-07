@@ -79,7 +79,7 @@ eDakwat ialah sistem aplikasi web dalaman Majlis Daerah Marang (MDM). Sistem ini
 
 1. Klon repositori ke dalam folder pelayan web tempatan, contohnya WAMP atau XAMPP:
    ```bash
-   git clone https://github.com/mdm-mrg/ink-system.git
+   git clone https://github.com/mdm-mrg/ink-inventory-system.git
    ```
 2. Cipta pangkalan data MySQL dan import skema pangkalan data (diperoleh daripada Unit Teknologi Maklumat).
 3. Cipta fail `config.php` di folder utama, mengandungi tetapan pangkalan data (`db`) dan SMTP (`smtp`). Fail ini **tidak** disimpan dalam repositori.
